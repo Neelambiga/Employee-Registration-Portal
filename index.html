@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="mainapp" ng-controller="maincontroller">
+<head>
+    
+ <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+ <link rel="stylesheet" 
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+<script src="main.js"></script>
+<script type="module" src="main.js"></script>
+<style>.button {
+  background-color: #4CAF50; /* Green */
+  border: none;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+}
+
+.button1 {border-radius: 2px;}
+.button2 {border-radius: 4px;}
+.button3 {border-radius: 8px;}
+.button4 {border-radius: 12px;}
+.button5 {border-radius: 50%;}
+ul {
+list-style-type: none;
+margin: 0;
+padding: 0;
+overflow: hidden;
+background-color: #333;
+}
+
+li {
+float:left;
+}
+
+li a {
+display: block;
+color: white;
+text-align: center;
+padding: 14px 16px;
+text-decoration: none;
+}
+
+li a:hover:not(.active) {
+background-color: #111;
+}
+* {
+box-sizing: border-box;
+}
+div
+{
+  color: white;
+  text-shadow: 1px 1px 2px black, 0 0 25px rgb(29, 29, 32), 0 0 5px darkblue;
+}
+
+    </style>
+ <title>Registration</title></head><body body style="background-image: url('emp7.jpg');">
+   
+         <ul><li><a class="active" href="index2.html"> </a></li>
+          <li><a href="index.html">Employee Registration </a></li>
+          <li><a href="index1.html">Employee Details </a></li></ul></div>
+
+         </ul>
+        </div>
+      </nav>
+      <div class='container'>
+
+                    <h1 style="text-align: center;">EMPLOYEE REGISTRATION PORTAL</h1>
+                    <br></br>
+        <form name='myForm' ng-controller="maincontroller">
+        <div class="form-group">
+          <div class="form-group">
+            <div class="row justify-content-between text-left">
+              
+              <div class="form-group col-sm-6 flex-column d-flex"> <label class="form-control-label px-3"><i><b>Id:</b></i><span class="text-danger"></span></label> <input type="number" class="form-control" ng-model="  id"  {{x.id}} required>   <span ng-show="myForm.id.$invalid && myForm.id.$touched">ID is required.</span></div>
+              <div class="form-group col-sm-6 flex-column d-flex">
+                <label class="form-control-label px-3"><i><b>Department:</b></i><span class="text-danger"></span></label>
+                <div class="input-group">
+                  <select class="form-control" ng-model=" department" required>
+                    <option  value="Testing team">Testing team</option>
+                    <option value="Support team">Support team</option>
+                    <option value="Reporting team">Reporting team</option>
+                    <option value="Developer  team">Developer  team</option>
+                    <option value="">       </option>
+                    <!-- add more options here as needed -->
+                  </select>
+
+                </div>
+                <span ng-show="myForm.department.$invalid && myForm.designation.$touched">Department is required.</span>
+          </div>
+             
+          </div>
+          <br>
+          <div class="row justify-content-between text-left">
+            <div class="form-group col-sm-6 flex-column d-flex" > <label class="form-control-label px-3"><i><b>Name:</b></i><span class="text-danger"> </span></label> <input type="text" class="form-control" ng-model=" name" ng-pattern="/^[a-zA-Z'-]{2,}$/" ng-required="true" {{x.name}} /><span ng-show="myForm.name.$invalid && myForm.name.$touched">Name is required.</span> </div>
+            <div class="form-group col-sm-6 flex-column d-flex"> <label class="form-control-label px-3"><i><b>Age :</b></i><span class="text-danger"> </span></label> <input type="number" class="form-control" ng-model=" age"  ng-min="10" ng-max="100" ng-required="true" {{x.age}}/><span ng-show="myForm.age.$error.required"  ng-show="myForm.age.$error.min || myForm.age.$error.max">age is required.</span> </div>
+        </div>
+    
+                 <br>
+              <div class="row justify-content-between text-left">
+                <div class="form-group col-sm-6 flex-column d-flex"> <label class="form-control-label px-3"><i><b>Email:</b></i><span class="text-danger"></span></label> <input type="text" class="form-control" ng-model=" email" ng-pattern="/^.+@.+\..+$/"  required {{x.email}}>   <span ng-show="myForm.email.$invalid && myForm.email.$touched">Email is required.</span></div>
+                <div class="form-group col-sm-6 flex-column d-flex">
+                  
+                  <label class="form-control-label px-3"><i><b>Location:</b></i><span class="text-danger"></span></label>
+                  <div class="input-group">
+                    <select class="form-control" ng-model=" location"  required>
+                      <option value="Chennai">Chennai</option>
+                      <option value="Bangalore">Bangalore</option>
+                      <option value="Hyderabad">Hyderabad</option>
+                      <option value="">       </option>
+                      <!-- add more options here as needed -->
+                    </select>
+
+                  </div>
+                  <span ng-show="myForm.location.$invalid && myForm.location.$touched">Location is required.</span>
+            </div>
+            <br /><br>
+            <div class="form-group">
+              <div class="form-group">
+                <br>
+                <div class="row justify-content-between text-left">
+                  <div class="form-group col-sm-6 flex-column d-flex"> <label class="form-control-label px-3"><i><b>Joining Date and time:</b></i><span class="text-danger"></span></label><input type="date" class="form-control" ng-model=" joiningdate" {{x.joiningdate}} />  <span ng-show="myForm.joiningdate.$invalid && myForm.joiningdate.$touched"></span></div>
+                  <div class="form-group col-sm-6 flex-column d-flex">
+                    <label class="form-control-label px-3"><i><b>Designation:</b></i><span class="text-danger"></span></label>
+                    <div class="input-group">
+                      <select class="form-control" ng-model=" designation" required>
+                        <option  value="Devops Engineer">Devops Engineer</option>
+                        <option value="Quality Engineer">Quality Engineer</option>
+                        <option value="Graduate Trainee Engineer">Graduate Trainee Engineer</option>
+                        <option value="">       </option>
+                        <!-- add more options here as needed -->
+                      </select>
+  
+                    </div>
+                    <span ng-show="myForm.designation.$invalid && myForm.designation.$touched">Designation is required.</span>
+              </div>
+              
+              <br>
+              <div class="form-group">
+                <div class="form-group">
+                  <br>
+                  <div class="row justify-content-between text-left">
+                    <div class="form-group col-sm-6 flex-column d-flex"> <label class="form-control-label px-3"><i><b>Salary:</b></i><span class="text-danger"></span></label> <input type="number" class="form-control" ng-model=" salary"  ng-required="true" {{x.salary}}/></span></div>
+                    <div class="form-group col-sm-6 flex-column d-flex"> <label class="form-control-label px-3"><i><b>Mobile:</b></i><span class="text-danger"> </span></label> <input type="number" class="form-control" ng-model=" mobile" pattern="[0-9]{10}" ng-required="true" {{x.mobile}}/><span ng-show="myForm.mobile.$invalid && myForm.mobile.$touched">Mobile number is required.</span> </div>
+           
+              <br />
+                <div class="form-group">
+           
+                 <br/>
+              <div class="col-4">
+                  <label><i><b> Gender:<i><b>  
+                  <label>
+                      <input type="radio" name="gender" ng-model=" gender" value="Male" required {{x.gender}}>
+                      <label for="Male"></label>Male </label>
+                      <span ng-show="myForm.gender.$invalid && myForm.gender.$touched"></span>
+                  <input type="radio" name="gender" ng-model=" gender" value="Female" required {{x.gender}}>
+                  <label for="Female">Female</label>
+                  <span ng-show="myForm.gender.$invalid && myForm.gender.$touched"></span>
+              </div>
+                
+              <br />
+            
+       
+                  <th><button  class='button4'   ng-click='add()' ng-disabled="myForm.$invalid" \n >ADD</button></th>
+                  <th><button class='button4' ng-click="update(id)">Update</button></th>
+                  
+                  <div ng-include="'index1.html'"></div></a>
+          </div></div>
+         
+
+  </div></body>
+</html>
